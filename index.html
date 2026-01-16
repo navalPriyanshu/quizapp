@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster Pro - Dynamic Quiz Application</title>
+    <meta name="description" content="Test your knowledge with QuizMaster Pro - A dynamic quiz application with timer and detailed result analysis">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🧠</span>
+                <h1>QuizMaster Pro</h1>
+            </div>
+            <p class="tagline">Challenge Your Knowledge</p>
+        </header>
+
+        <main class="landing-content">
+            <div class="glass-card main-card">
+                <h2 class="card-title">
+                    <span class="title-icon">🎯</span>
+                    Start Your Quiz Journey
+                </h2>
+                <p class="card-description">
+                    Select your preferred category and difficulty level to begin. 
+                    Each question has a time limit, so think fast!
+                </p>
+
+                <form id="quiz-setup-form" class="quiz-setup">
+                    <div class="form-group">
+                        <label for="category" class="form-label">
+                            <span class="label-icon">📚</span>
+                            Select Category
+                        </label>
+                        <select id="category" name="category" class="form-select" required>
+                            <option value="">Choose a category...</option>
+                            <option value="general">General Knowledge</option>
+                            <option value="science">Science</option>
+                            <option value="history">History</option>
+                            <option value="technology">Technology</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="difficulty" class="form-label">
+                            <span class="label-icon">⚡</span>
+                            Select Difficulty
+                        </label>
+                        <select id="difficulty" name="difficulty" class="form-select" required>
+                            <option value="">Choose difficulty...</option>
+                            <option value="easy">Easy (30 seconds per question)</option>
+                            <option value="medium">Medium (20 seconds per question)</option>
+                            <option value="hard">Hard (15 seconds per question)</option>
+                        </select>
+                    </div>
+
+                    <div class="difficulty-info" id="difficulty-info">
+                        <div class="info-card easy-info" id="easy-info">
+                            <span class="info-icon">🌱</span>
+                            <span>30 seconds per question • Perfect for beginners</span>
+                        </div>
+                        <div class="info-card medium-info" id="medium-info">
+                            <span class="info-icon">🔥</span>
+                            <span>20 seconds per question • For experienced quizzers</span>
+                        </div>
+                        <div class="info-card hard-info" id="hard-info">
+                            <span class="info-icon">💀</span>
+                            <span>15 seconds per question • Ultimate challenge</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="start-quiz-btn" class="btn btn-primary btn-start">
+                        <span class="btn-text">Start Quiz</span>
+                        <span class="btn-icon">→</span>
+                    </button>
+                </form>
+            </div>
+
+            <div class="features-grid">
+                <div class="glass-card feature-card">
+                    <div class="feature-icon">⏱️</div>
+                    <h3>Timed Questions</h3>
+                    <p>Race against the clock with our countdown timer</p>
+                </div>
+                <div class="glass-card feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Result Analysis</h3>
+                    <p>Get detailed insights with interactive charts</p>
+                </div>
+                <div class="glass-card feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Track Performance</h3>
+                    <p>See your score breakdown and improvement areas</p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>© 2026 QuizMaster Pro.</p>
+        </footer>
+    </div>
+
+    <script src="js/questions.js"></script>
+    <script>
+        // Landing page interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('quiz-setup-form');
+            const difficultySelect = document.getElementById('difficulty');
+            const difficultyInfo = document.getElementById('difficulty-info');
+            const infoCards = document.querySelectorAll('.info-card');
+
+            // Show difficulty info on selection
+            difficultySelect.addEventListener('change', function() {
+                infoCards.forEach(card => card.classList.remove('active'));
+                if (this.value) {
+                    const activeCard = document.getElementById(this.value + '-info');
+                    if (activeCard) {
+                        activeCard.classList.add('active');
+                    }
+                }
+            });
+
+            // Form submission
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const category = document.getElementById('category').value;
+                const difficulty = document.getElementById('difficulty').value;
+
+                if (!category || !difficulty) {
+                    alert('Please select both category and difficulty level.');
+                    return;
+                }
+
+                // Store selections in sessionStorage
+                sessionStorage.setItem('quizCategory', category);
+                sessionStorage.setItem('quizDifficulty', difficulty);
+
+                // Navigate to quiz page
+                window.location.href = 'quiz.html';
+            });
+
+            // Add ripple effect to button
+            const startBtn = document.getElementById('start-quiz-btn');
+            startBtn.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                this.appendChild(ripple);
+                
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = e.clientX - rect.left - size/2 + 'px';
+                ripple.style.top = e.clientY - rect.top - size/2 + 'px';
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+    </script>
+</body>
+</html>

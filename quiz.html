@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - QuizMaster Pro</title>
+    <meta name="description" content="Take the quiz and test your knowledge with timed questions">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="quiz-page">
+    <div class="background-animation">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+    </div>
+
+    <div class="container">
+        <header class="quiz-header">
+            <div class="header-left">
+                <a href="index.html" class="back-link" id="back-btn">
+                    <span>←</span> Exit Quiz
+                </a>
+            </div>
+            <div class="header-center">
+                <div class="quiz-info">
+                    <span id="category-badge" class="category-badge">General Knowledge</span>
+                    <span id="difficulty-badge" class="difficulty-badge">Easy</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="timer-container" id="timer-container">
+                    <div class="timer-circle">
+                        <svg class="timer-svg" viewBox="0 0 100 100">
+                            <circle class="timer-bg" cx="50" cy="50" r="45"></circle>
+                            <circle class="timer-progress" id="timer-progress" cx="50" cy="50" r="45"></circle>
+                        </svg>
+                        <span class="timer-text" id="timer-text">30</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="quiz-content">
+            <div class="progress-section">
+                <div class="progress-info">
+                    <span id="question-counter">Question 1 of 10</span>
+                    <span id="progress-percent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="glass-card question-card">
+                <div class="question-header">
+                    <span class="question-number" id="question-number">Q1</span>
+                </div>
+                <h2 class="question-text" id="question-text">
+                    Loading question...
+                </h2>
+
+                <div class="options-container" id="options-container">
+                    <!-- Options will be dynamically inserted here -->
+                </div>
+            </div>
+
+            <div class="navigation-section">
+                <button id="prev-btn" class="btn btn-secondary nav-btn" disabled>
+                    <span>←</span> Previous
+                </button>
+
+                <div class="question-dots" id="question-dots">
+                    <!-- Question navigation dots will be inserted here -->
+                </div>
+
+                <button id="next-btn" class="btn btn-primary nav-btn">
+                    Next <span>→</span>
+                </button>
+
+                <button id="submit-btn" class="btn btn-success nav-btn" style="display: none;">
+                    Submit Quiz <span>✓</span>
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal" id="submit-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content glass-card">
+            <h3>Submit Quiz?</h3>
+            <p id="modal-message">Are you sure you want to submit your quiz?</p>
+            <div class="unanswered-warning" id="unanswered-warning" style="display: none;">
+                <span class="warning-icon">⚠️</span>
+                <span id="unanswered-count">You have X unanswered questions.</span>
+            </div>
+            <div class="modal-actions">
+                <button id="cancel-submit" class="btn btn-secondary">Continue Quiz</button>
+                <button id="confirm-submit" class="btn btn-primary">Submit Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/questions.js"></script>
+    <script src="js/quiz.js"></script>
+</body>
+
+</html>
